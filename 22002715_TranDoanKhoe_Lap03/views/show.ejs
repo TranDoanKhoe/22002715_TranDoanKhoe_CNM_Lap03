@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 py-6">
+        <div class="bg-blue-600 text-white py-2 px-4 rounded-lg shadow-md mb-4">
+            <h1 class="text-lg font-semibold">Quản lý Sản phẩm</h1>
+        </div>
+
+    <div class="max-w-2xl mx-auto px-4">
+        <div class="bg-white rounded p-4">
+            <h2 class="text-lg font-medium mb-4">Chi tiết Sản Phẩm</h2>
+            
+            <% if (product.url_image) { %>
+                <img src="<%= product.url_image %>" alt="<%= product.name %>" class="mb-4 max-h-48 rounded">
+            <% } %>
+
+            <div class="space-y-2">
+                <div class="flex border-b py-2">
+                    <span class="w-1/3 text-sm font-medium">Tên</span>
+                    <span class="w-2/3 text-sm"><%= product.name %></span>
+                </div>
+                <div class="flex border-b py-2">
+                    <span class="w-1/3 text-sm font-medium">Giá</span>
+                    <span class="w-2/3 text-sm"><%= new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(product.price) %></span>
+                </div>
+                <div class="flex py-2">
+                    <span class="w-1/3 text-sm font-medium">Số lượng</span>
+                    <span class="w-2/3 text-sm"><%= product.quantity %></span>
+                </div>
+            </div>
+
+            <div class="flex gap-2 mt-4">
+                <a href="/products" class="bg-gray-300 hover:bg-gray-400 px-4 py-2 rounded">Quay lại</a>
+                <a href="/products/<%= product.id %>/edit" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">Sửa</a>
+                <form action="/products/<%= product.id %>?_method=DELETE" method="POST" class="inline" onsubmit="return confirm('Xóa?');">
+                    <button type="submit" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded">Xóa</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
